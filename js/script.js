@@ -1,6 +1,11 @@
 
+function redirect(path) {
+    console.log(`${window.location.origin}/${path}`)
+    window.location.href = `${window.location.origin}/${path}`
+}
+
 function login(e) {
-    e.preventDefault()
+    if (e) e.preventDefault()
     const email = document.getElementById("email").value
     const password = document.getElementById("password").value
 
@@ -18,22 +23,25 @@ function login(e) {
 
     localStorage.setItem("userInfo", JSON.stringify(user))
     console.log(localStorage.getItem("userInfo"))
-    window.location.href = "./dashboard.html"
+    redirect("dashboard.html")
 }
 
 function checkLogin() {
     const userInfo = localStorage.getItem("userInfo")
     const currentPage = window.location.pathname
-    if (!userInfo && currentPage != "/index.html") {
-        window.location.href = "./index.html"
+
+    const isLoginPage = ["/", "/index.html"].includes(currentPage)
+    const isDashboardPage = currentPage.includes("dashboard.html")
+
+    if (!userInfo && !isLoginPage) {
+        redirect("index.html")
         return
     }
 
-    if (userInfo && currentPage == "./index.html") {
-        window.location.href = "./dashboard.html"
+    if (userInfo && isLoginPage) {
+        redirect("dashboard.html")
         return
     }
-
 }
 
 function showPopup(message = "", type = "error") {
@@ -199,7 +207,7 @@ function loadSidebar() {
 
 function logout() {
     localStorage.removeItem("userInfo")
-    window.location.href = "./index.html"
+    redirect("index.html")
 }
 
 function loadGreeting() {
@@ -207,11 +215,13 @@ function loadGreeting() {
 
     const hour = new Date().getHours();
 
+    console.log(hour)
+
     let greeting = ""
 
-    if (hour < 12) greeting = "Selamat pagi";
-    if (hour < 18) greeting = "Selamat siang";
-    else greeting = `Selamat malam`;
+    if (hour < 12) greeting = "Selamat Pagi";
+    else if (hour < 18) greeting = "Selamat Siang";
+    else greeting = `Selamat Malam`;
 
     const greetingContainer = document.getElementById("greeting")
     if (!greetingContainer) return
@@ -225,7 +235,7 @@ function goToTracking() {
         return
     }
 
-    window.location.href = `./tracking.html?nomorDO=${searchDODashboard}`
+    redirect(`tracking.html?nomorDO=${searchDODashboard}`)
 }
 
 
