@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="layout">
+
+        <div id="sidebar-container"></div>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <div class="header">
+                <h1>Stock</h1>
+                <div>
+                    <button onclick="openModal('modal-add-stock')">Add Stock</button>
+                </div>
+            </div>
+
+            <div id="card-container" class="card-grid"></div>
+        </main>
+
+        <div id="modal-add-stock" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('modal-add-stock')">×</span>
+                <h2>Add Stock</h2>
+                <form onsubmit="saveAddStock(event)">
+                    <input type="text" id="stock-add-kode-barang" placeholder="Enter stock code">
+                    <input type="text" id="stock-add-kode-lokasi" placeholder="Enter stock location code">
+                    <select id="stock-add-kategori" placeholder="Select stock category">
+                        <option value="BMP">Bahan Ajar</option>
+                    </select>
+                    <input type="text" id="stock-add-edisi-ke" placeholder="Enter stock edition number">
+                    <input type="text" id="stock-add-name" placeholder="Enter stock name">
+                    <input type="number" id="stock-add-quantity" placeholder="Enter stock quantity">
+                    <input type="file" id="stock-add-cover" placeholder="Upload stock photo" accept="image/*">
+                    <img id="stock-add-img-preview" src="" style="display:none; max-width: 300px;">
+                    <button onclick="saveAddStock(event)">Add Stock</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-edit-stock" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('modal-edit-stock')">×</span>
+                <h2>Edit Stock</h2>
+                <form onsubmit="saveEditStock(event)" id="stock-edit-form">
+                    <input type="text" id="stock-edit-kode-barang" placeholder="Enter stock code" disabled>
+                    <input type="text" id="stock-edit-kode-lokasi" placeholder="Enter stock location code">
+                    <select id="stock-edit-kategori" placeholder="Select stock category">
+                        <option value="BMP">Bahan Ajar</option>
+                    </select>
+                    <input type="text" id="stock-edit-edisi-ke" placeholder="Enter stock edition number">
+                    <input type="text" id="stock-edit-name" placeholder="Enter stock name">
+                    <input type="number" id="stock-edit-quantity" placeholder="Enter stock quantity">
+                    <input type="file" id="stock-edit-cover" placeholder="Upload stock photo" accept="image/*">
+                    <img id="stock-edit-img-preview" src="" style="display:none; max-width: 300px;">
+                    <button onclick="editStock()">Edit Stock</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="popup" class="popup" style="display: none">
+        <p></p>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

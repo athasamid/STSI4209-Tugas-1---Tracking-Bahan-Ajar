@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <div id="sidebar-container"></div>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <h1 id="greeting"></h1>
+            <p>Selamat datang di sistem pemesanan bahan ajar.</p>
+
+            <div class="dashboard-card">
+
+                <h2>Tracking Bahan Ajar</h2>
+                <p>Masukkan nomor Delivery Order untuk melacak pengiriman</p>
+
+                <div class="search-box">
+                    <input type="text" id="searchDODashboard" placeholder="Contoh: 2023001234">
+                    <button class="search-btn" onclick="goToTracking()">Cari</button>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login SITTA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="center">
+    <div class="card flex">
+        <h2>Login SITTA</h2>
+
+        <form onsubmit="login(event)">
+            <input type="email" id="email" placeholder="Enter your email">
+            <input type="password" id="password" placeholder="Enter your password">
+            <button onclick="login(event)">Login</button>
+        </form>
+        <p class="link" onclick="openModal()">Lupa Password</p>
+
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal')">×</span>
+            <p>Fitur belum tersedia</p>
+        </div>
+    </div>
+
+    <div id="popup" class="popup" style="display: none">
+        <p></p>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
